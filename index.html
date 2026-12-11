@@ -4,9 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <title data-i18n="gameTitle">The Boy With The Jagged Tongue</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self' data:; connect-src 'self' https://api.github.com; object-src 'none'; base-uri 'none'">
   <link rel="stylesheet" href="style.css">
   <link rel="icon" type="image/x-icon" href="icon.ico">
   <link rel="icon" type="image/png" sizes="32x32" href="icon.png">
@@ -42,10 +40,11 @@
       </button>
       <div id="btn-version-log" class="hud-bottom-right-badge" role="button" tabindex="0" aria-label="Open release archive" data-i18n-attr="aria-label:releaseArchive">
         <span id="version-status-indicator" class="status-indicator status-green" title="SYSTEM UP TO DATE" data-i18n-attr="title:systemUpToDate">✓</span>
-        <span class="version-label">BUILD // <span id="current-version-display">v1.1.5</span></span>
+        <span class="version-label">BUILD // <span id="current-version-display">v…</span></span>
       </div>
       <div class="menu-container">
         <nav class="menu-nav" aria-label="Main menu actions" data-i18n-attr="aria-label:mainMenuActions">
+          <button id="btn-restart-update" class="menu-btn continue-btn" type="button" data-i18n="restartUpdate" hidden>RESTART TO UPDATE</button>
           <button id="btn-continue" class="menu-btn continue-btn" type="button" hidden>CONTINUE</button>
           <button id="btn-new-game" class="menu-btn" type="button">NEW GAME</button>
           <button id="btn-settings" class="menu-btn" type="button">SETTINGS</button>
@@ -210,7 +209,16 @@
           <span class="hud-tag" data-i18n="achievementsArchive">SYSTEM // RECORDS &amp; TROPHIES</span>
           <h2 class="settings-title" data-i18n="achievements">ACHIEVEMENTS</h2>
         </div>
+        <div class="achievement-tabs" role="group" aria-label="Achievement views" data-i18n-attr="aria-label:achievementViews">
+          <button id="achievement-list-tab" class="quality-btn active" type="button" aria-pressed="true" data-i18n="achievementList">ACHIEVEMENTS</button>
+          <button id="achievement-guide-tab" class="quality-btn" type="button" aria-pressed="false" data-i18n="achievementGuide">27 ENDING GUIDE</button>
+        </div>
         <div id="achievements-list-container" class="credits-scroll-area achievements-scroll"></div>
+        <div id="achievement-guide-container" class="credits-scroll-area achievements-scroll achievement-guide" hidden>
+          <p id="achievement-guide-hint" class="achievement-guide-hint" data-i18n="achievementGuideHint"></p>
+          <p id="achievement-guide-progress" class="achievement-guide-progress"></p>
+          <div id="achievement-guide-list"></div>
+        </div>
         <div class="settings-footer">
           <button id="btn-achievements-close" class="menu-btn" type="button">RETURN</button>
         </div>
@@ -226,10 +234,24 @@
         </div>
 
         <div class="credits-scroll-area changelog-scroll">
+          <div class="log-entry" data-version="1.1.7">
+            <div class="log-entry-header">
+              <span class="log-version">VERSION 1.1.7</span>
+              <span class="log-date">DECEMBER 2026 // RELEASE</span>
+            </div>
+            <ul class="log-list">
+              <li>Reordered cinematic playback to match the approved 79-clip story sequence.</li>
+              <li>Improved continuity between story acts and refined branch transitions.</li>
+              <li>Added an in-game guide for all 27 personality routes, with choice combinations and unlock status.</li>
+              <li>Localized the route guide in Arabic and Russian, including right-to-left Arabic layout.</li>
+              <li>Improved save compatibility after the story sequence update.</li>
+            </ul>
+          </div>
+
           <div class="log-entry" data-version="1.1.5">
             <div class="log-entry-header">
               <span class="log-version">VERSION 1.1.5</span>
-              <span class="log-date">DECEMBER 2026 // RELEASE</span>
+              <span class="log-date">NOVEMBER 2026 // RELEASE</span>
             </div>
             <ul class="log-list">
               <li>Enhanced psych-matrix precision across all 27 narrative endings, improving branching and transitions.</li>
@@ -395,7 +417,7 @@
 
           <div class="credits-group">
             <span class="credits-role" data-i18n="creditProduced">PRODUCED BY</span>
-            <span class="credits-studio">ASHMODEL STUDIOS</span>
+            <span class="credits-studio">ASHMUDEL STUDIOS</span>
             <span class="credits-year" data-i18n="creditRights">© 2026 ALL RIGHTS RESERVED</span>
           </div>
         </div>

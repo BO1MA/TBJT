@@ -1,18 +1,21 @@
 {
   "name": "the-boy-with-the-jagged-tongue",
-  "version": "1.1.5",
+  "version": "1.1.7",
   "description": "FMV Interactive Game",
   "main": "main.js",
   "scripts": {
     "start": "electron .",
-    "dist": "electron-builder"
+    "dist": "electron-builder",
+    "cap:assets": "node scripts/copy-capacitor-assets.js",
+    "cap:sync": "npm run cap:assets && cap sync android",
+    "android:debug": "npm run cap:assets && cap sync android && .\\android\\gradlew.bat -p android assembleDebug"
   },
   "keywords": [
     "fmv",
     "interactive-fiction",
     "electron"
   ],
-  "author": "ASHMODEL",
+  "author": "ASHMUDEL",
   "license": "ISC",
   "build": {
     "appId": "com.ashmudel.tbjt",
@@ -29,13 +32,34 @@
       "uninstallDisplayName": "The Boy with the Jagged Tongue",
       "oneClick": false,
       "allowToChangeInstallationDirectory": true
-    }
+    },
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "**/*",
+      "!dist/**",
+      "!*.md"
+    ],
+    "asarUnpack": [
+      "videos/**"
+    ],
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "BO1MA",
+        "repo": "TBJT"
+      }
+    ]
   },
   "devDependencies": {
+    "@capacitor/cli": "^9.1.1",
     "electron": "^30.5.1",
     "electron-builder": "^24.13.3"
   },
   "dependencies": {
+    "@capacitor/android": "^9.1.1",
+    "@capacitor/core": "^9.1.1",
     "electron-updater": "^6.8.9"
   },
   "allowScripts": {

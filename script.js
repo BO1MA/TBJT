@@ -1,4 +1,5 @@
 const SAVE_KEY = "jagged_tongue_save";
+const STORY_ORDER_VERSION = 2;
 
 const state = {
   stone: 0,
@@ -19,42 +20,46 @@ const videoSequences = {
     "videos/intro_00_elian_awakening.mp4",
     "videos/intro_01_childhood_curse.mp4",
     "videos/intro_02_village_outcast.mp4",
+    "videos/scene1_stone_frame1.mp4",
+    "videos/scene1_stone_frame2.mp4",
     "videos/intro_03_cake_unveiling.mp4",
-    "videos/intro_04_cake_crack_decision.mp4"
+    "videos/scene1_lantern_frame1.mp4"
   ],
 
   // --- ACT 1: MARKET EVENT RESOLUTIONS ---
   scene1_stone: [
-    "videos/scene1_stone_frame1.mp4",
-    "videos/scene1_stone_frame2.mp4",
+    "videos/scene1_stone_shards_reaction.mp4",
     "videos/scene1_stone_frame3.mp4",
-    "videos/scene1_stone_shards_reaction.mp4"
+    "videos/scene3_lantern_frame1.mp4"
   ],
   scene1_lantern: [
-    "videos/scene1_lantern_frame1.mp4",
     "videos/scene1_lantern_frame2_alt_tray.mp4",
     "videos/scene1_lantern_frame3.mp4",
+    "videos/intro_04_cake_crack_decision.mp4",
     "videos/scene1_lantern_frame4.mp4"
   ],
   scene1_silence: [
     "videos/scene1_silence_frame1.mp4",
     "videos/scene1_silence_frame2.mp4",
-    "videos/scene1_silence_frame3.mp4",
     "videos/scene1_silence_frame4.mp4",
-    "videos/silence_bridge_mine_entrance.mp4"
+    "videos/scene1_silence_frame3.mp4"
+  ],
+
+  // Shared setup before the second decision.
+  act2_setup: [
+    "videos/scene2_stone_frame1.mp4",
+    "videos/scene2_stone_frame2.mp4",
+    "videos/scene2_lantern_frame1.mp4",
+    "videos/scene2_stone_frame3.mp4"
   ],
 
   // --- ACT 2: JOURNEY TO THE GREAT HALL ---
   scene2_stone: [
-    "videos/scene2_stone_frame1.mp4",
-    "videos/scene2_stone_frame2.mp4",
-    "videos/scene2_stone_frame3.mp4",
     "videos/scene2_stone_frame4.mp4",
     "videos/scene2_stone_frame5.mp4",
     "videos/scene2_stone_frame6.mp4"
   ],
   scene2_lantern: [
-    "videos/scene2_lantern_frame1.mp4",
     "videos/scene2_lantern_frame2.mp4",
     "videos/scene2_lantern_frame3.mp4",
     "videos/scene2_lantern_frame4.mp4",
@@ -63,18 +68,15 @@ const videoSequences = {
   scene2_silence: [
     "videos/scene2_silence_frame1.mp4",
     "videos/scene2_silence_frame2.mp4",
-    "videos/scene2_silence_frame3.mp4",
-    "videos/scene2_silence_frame4.mp4",
     "videos/scene2_silence_frame5.mp4",
+    "videos/scene2_silence_frame4.mp4",
+    "videos/scene2_silence_frame3.mp4",
     "videos/scene2_silence_frame6.mp4",
     "videos/scene2_silence_frame7.mp4"
   ],
 
   // --- ACT 3: THE GREAT HALL CLIMAX ---
   scene3_stone: [
-    "videos/scene3_stone_frame1.mp4",
-    "videos/scene3_stone_frame2.mp4",
-    "videos/scene3_stone_frame3.mp4",
     "videos/scene3_stone_frame4.mp4",
     "videos/scene3_stone_frame5.mp4",
     "videos/scene3_stone_frame6.mp4",
@@ -85,7 +87,6 @@ const videoSequences = {
     "videos/scene3_stone_frame11.mp4"
   ],
   scene3_lantern: [
-    "videos/scene3_lantern_frame1.mp4",
     "videos/scene3_lantern_frame2.mp4",
     "videos/scene3_lantern_frame3.mp4",
     "videos/scene3_lantern_frame4.mp4",
@@ -97,13 +98,7 @@ const videoSequences = {
     "videos/scene3_lantern_frame10.mp4"
   ],
   scene3_silence: [
-    "videos/scene3_silence_frame1.mp4",
-    "videos/scene3_silence_frame2.mp4",
-    "videos/scene3_silence_frame3.mp4",
-    "videos/scene3_silence_frame4.mp4",
-    "videos/scene3_silence_frame5.mp4",
-    "videos/scene3_silence_frame6.mp4",
-    "videos/scene3_silence_frame7.mp4"
+    "videos/scene3_silence_frame1.mp4"
   ],
 
   // --- FINAL EPILOGUES / TIMELINE CLOSURES ---
@@ -135,6 +130,7 @@ const videoSequences = {
     "videos/ending_silence_frame2.mp4",
     "videos/ending_silence_frame3.mp4",
     "videos/ending_silence_frame3_b_snow_shiver.mp4",
+    "videos/silence_bridge_mine_entrance.mp4",
     "videos/ending_silence_frame4.mp4"
   ]
 };
@@ -566,7 +562,7 @@ const subtitleDictionaries = {
     ],
     "scene2_stone_frame5.mp4": [
       { start: 0.8, end: 2.5, text: "<span class='sub-elder sub-shout'>اصمت ايها الصبي!</span>" },
-      { start: 2.8, end: 5.0, text: "<span class='sub-elder'>أنت تجلب نذير شقسوء حين نحتاج الأمل.</span>" },
+      { start: 2.8, end: 5.0, text: "<span class='sub-elder'>أنت تجلب نذير شؤم حين نحتاج الأمل.</span>" },
       { start: 5.2, end: 9.5, text: "<span class='sub-elder'>لسانك حاد كجليد الخارج، وبارد مثله!</span>" }
     ],
     "scene2_stone_frame6.mp4": [],
@@ -743,7 +739,7 @@ const subtitleDictionaries = {
     "ending_stone_frame10.mp4": [
       { start: 0.2, end: 1.5, text: "لقد أدرك ذلك حينها." },
       { start: 1.8, end: 5.0, text: "<span class='sub-narrator'>الحقيقة بلا لطف ليست سوى طريقة أخرى لكسر الإنسان.</span>" },
-      { start: 5.5, end: 9.5, text: "<span class='sub-narrator'>لكن الحقيقة المغلفة بالرحمة... هي النوار الذي يرشدهم للمنزل.</span>" }
+      { start: 5.5, end: 9.5, text: "<span class='sub-narrator'>لكن الحقيقة المغلفة بالرحمة... هي النور الذي يرشدهم للمنزل.</span>" }
     ],
     "ending_stone_frame11.mp4": [],
     "ending_stone_frame12.mp4": [
@@ -753,7 +749,7 @@ const subtitleDictionaries = {
     ],
     "ending_stone_frame13.mp4": [
       { start: 3.8, end: 7.5, text: "ولأول مرة في أوكهافن، لم تؤذ الحقيقة أحداً..." },
-      { start: 7.8, end: 9.5, text: "...بل شفاتهم." }
+      { start: 7.8, end: 9.5, text: "...بل شفاها." }
     ],
     "ending_lantern_frame1.mp4": [
       { start: 2.5, end: 4.2, text: "لم تكسر الحقيقة المنزل." },
@@ -774,7 +770,7 @@ const subtitleDictionaries = {
       { start: 5.6, end: 8.8, text: "<span class='sub-narrator'>...بل تنير الطريق إلى الوطن.</span>" }
     ],
     "ending_lantern_frame6.mp4": [
-      { start: 1.0, end: 5.5, text: "وهكذا، قاده طريق الفانوس בדיוק إلى حيث يجب أن يكون." },
+      { start: 1.0, end: 5.5, text: "وهكذا، قاده طريق الفانوس بالضبط إلى حيث يجب أن يكون." },
       { start: 6.0, end: 9.2, text: "ليس إلى وجهة... بل إلى جار." }
     ],
     "ending_silence_frame1.mp4": [],
@@ -793,348 +789,371 @@ const subtitleDictionaries = {
     ]
   },
   ru: {
-    "intro_00_elian_awakening.mp4": [
+    "intro_00_elian_awakening.mp4": [],
+    "intro_01_childhood_curse.mp4": [
       { start: 1.0, end: 3.4, text: "Я не видел, чего желали люди." },
       { start: 3.6, end: 6.0, text: "Я видел только то, что было." }
+
     ],
     "intro_02_village_outcast.mp4": [
       { start: 0.8, end: 2.8, text: "<span class='sub-shout'>Посмотрите на него! Это он!</span>" },
       { start: 3.0, end: 6.0, text: "<span class='sub-shout'>Выходи! </span>" }
+
     ],
     "intro_03_cake_unveiling.mp4": [
       { start: 1.8, end: 5.0, text: "<span class='sub-elder'>Граждане! Станьте свидетелями вершины моей карьеры!</span>" },
       { start: 5.2, end: 8.5, text: "<span class='sub-elder'>Шесть месяцев сахара, пота и души!</span>" }
+
     ],
     "intro_04_cake_crack_decision.mp4": [
       { start: 1.5, end: 4.8, text: "Острый глаз видит трещину до того, как произойдет крушение..." },
       { start: 5.0, end: 8.8, text: "...но мудрое сердце знает, как починить его без единого звука." }
+
     ],
     "scene1_stone_frame1.mp4": [
       { start: 0.0, end: 3.5, text: "В деревне Оукхейвен каждому звуку было отведено свое место." },
       { start: 3.8, end: 6.8, text: "Звон наковальни, пение жаворонка..." },
       { start: 7.0, end: 9.5, text: "...и молчание Элиана." }
+
     ],
     "scene1_stone_frame2.mp4": [
       { start: 0.0, end: 2.5, text: "Элиан нечасто говорил." },
       { start: 2.8, end: 5.0, text: "Не потому, что ему нечего было сказать..." },
       { start: 5.2, end: 9.5, text: "...но потому что его слова... ну, они были другими." }
+
     ],
     "scene1_stone_frame3.mp4": [
       { start: 0.0, end: 2.5, text: "<span class='sub-elder'>Моя работа... уничтожена!</span>" },
       { start: 2.8, end: 5.5, text: "<span class='sub-elder'>Твои слова — тяжелое бремя, Элиан.</span>" },
       { start: 5.6, end: 9.5, text: "В Оукхейвене правда Элиана ощущалась как тяжесть... как тень, нависшая над их радостью." }
+
     ],
     "scene1_stone_shards_reaction.mp4": [
       { start: 2.0, end: 4.5, text: "Его голос не разносился по ветру..." },
       { start: 4.8, end: 6.8, text: "...он прорезал его." }
+
     ],
     "scene1_lantern_frame1.mp4": [
       { start: 0.8, end: 4.8, text: "Благодать — это рука, которая поддерживает мир, когда он начинает крениться..." },
       { start: 5.5, end: 8.8, text: "...часто еще до того, как кто-либо заметит наклон." }
+
     ],
     "scene1_lantern_frame2_alt_tray.mp4": [
       { start: 0.8, end: 4.2, text: "Господин Альгениб, пчелы-восководы плачут в южном углу." },
       { start: 4.5, end: 8.8, text: "Если вы сейчас подкрепите его деревянным подносом, никто никогда не узнает, что он прогнулся." }
+
     ],
     "scene1_lantern_frame3.mp4": [
       { start: 4.5, end: 9.0, text: "<span class='sub-elder'>О, звезды... Спасибо, парень. Как раз вовремя.</span>" }
+
     ],
     "scene1_lantern_frame4.mp4": [
       { start: 2.0, end: 5.0, text: "<span class='sub-narrator'>Настоящая сила не нуждается в зрителях.</span>" },
       { start: 5.2, end: 9.0, text: "<span class='sub-narrator'>Его наградой является стабильность, которую он оставляет после себя.</span>" }
+
     ],
     "scene1_silence_frame1.mp4": [
       { start: 1.8, end: 5.5, text: "Но прошлое — это кляп, который никогда не ослабевает." }
+
     ],
     "scene1_silence_frame2.mp4": [
       { start: 0.0, end: 3.0, text: "Он увидел линии разлома раньше всех остальных." },
       { start: 4.0, end: 5.2, text: "Простой наклон..." },
       { start: 5.4, end: 8.0, text: "Все можно было исправить одним словом." }
+
     ],
     "scene1_silence_frame3.mp4": [
       { start: 3.8, end: 7.5, text: "Безопасность — самое тяжелое бремя для труса." }
+
     ],
     "scene1_silence_frame4.mp4": [
       { start: 0.5, end: 3.5, text: "<span class='sub-shout'>Я больше не могу в этом участвовать...</span>" }
+
     ],
     "silence_bridge_mine_entrance.mp4": [
       { start: 5.8, end: 7.8, text: "Дерево помнит вес." },
       { start: 8.0, end: 9.8, text: "А ты, Элиан?" }
+
     ],
     "scene2_stone_frame1.mp4": [
       { start: 0.0, end: 3.8, text: "Зима была суровой, и Большой зал был единственной клеткой, в которой она могла находиться." },
       { start: 4.0, end: 8.0, text: "Но внутри назревал другой вид гнили." }
+
     ],
-    "scene2_stone_frame2.mp4": [
+    "scene2_stone_frame2.mp4": [],
+    "scene2_stone_frame3.mp4": [
       { start: 0.8, end: 3.5, text: "Элиан слышал то, что другие игнорировали." },
       { start: 3.8, end: 9.5, text: "Звук фундамента, рушащегося под тяжестью собственного молчания." }
+
     ],
     "scene2_stone_frame4.mp4": [
       { start: 0.8, end: 3.5, text: "<span class='sub-shout'>Балка! Она прогнила!</span>" },
       { start: 3.8, end: 8.0, text: "<span class='sub-shout'>Разве ты не слышишь? Мы должны уйти, пока крыша не прогнулась под снегом!</span>" }
+
     ],
     "scene2_stone_frame5.mp4": [
       { start: 0.8, end: 2.5, text: "<span class='sub-elder sub-shout'>Молчать, мальчишка!</span>" },
       { start: 2.8, end: 5.0, text: "<span class='sub-elder'>Вы приносите дурные предзнаменования, когда нам нужна надежда.</span>" },
       { start: 5.2, end: 9.5, text: "<span class='sub-elder'>Твой язык такой же острый, как лед снаружи, и такой же холодный!</span>" }
+
     ],
-    "scene2_stone_frame6.mp4": [
+    "scene2_stone_frame6.mp4": [],
+    "scene2_lantern_frame1.mp4": [
       { start: 1.0, end: 2.5, text: "<span class='sub-narrator'>Мудрость</span>" },
       { start: 3.5, end: 9.0, text: "<span class='sub-narrator'>Мудрость слышит шепот разрушения, прежде чем он превратится в рёв.</span>" }
+
     ],
     "scene2_lantern_frame2.mp4": [
       { start: 3.0, end: 5.5, text: "<span class='sub-narrator'>Старейшина Орус, простите за вторжение.</span>" },
       { start: 5.8, end: 8.8, text: "<span class='sub-narrator'>Сегодня ночью ветер изменит направление.</span>" }
+
     ],
     "scene2_lantern_frame3.mp4": [
       { start: 0.0, end: 3.0, text: "Сегодня вечером в центре сильные сквозняки." },
       { start: 3.5, end: 8.5, text: "Возможно, семьи найдут больше тепла и уюта у гобеленов по краям?" }
+
     ],
-    "scene2_lantern_frame4.mp4": [
+    "scene2_lantern_frame4.mp4": [],
+    "scene2_lantern_frame5.mp4": [
       { start: 2.0, end: 4.5, text: "<span class='sub-elder'>Нам тепло, и мы целы.</span>" },
-      { start: 4.8, end: 9.5, text: "<span class='sub-elder'>Руководить — значит вести других к безопасности... так мягко, чтобы они думали, что сами выбрали этот путь.</span>" }
+      { start: 4.8, end: 9.5, text: "<span class='sub-elder'>Вести — значит направлять других к безопасности... так мягко, чтобы они думали, что сами выбрали этот путь.</span>" }
+
     ],
     "scene2_silence_frame1.mp4": [
       { start: 0.8, end: 2.8, text: "Не думаю, что мы можем это остановить." },
       { start: 3.0, end: 5.2, text: "Что, если это всё разрушит?" },
       { start: 5.5, end: 8.5, text: "<span class='sub-shout'>Выхода нет... Мы здесь в ловушке!</span>" }
+
     ],
-    "scene2_silence_frame2.mp4": [
+    "scene2_silence_frame2.mp4": [],
+    "scene2_silence_frame3.mp4": [
       { start: 3.0, end: 5.0, text: "Торт был предупреждением." },
       { start: 5.2, end: 7.5, text: "Зал... Зал был ценой." }
+
     ],
     "scene2_silence_frame4.mp4": [
       { start: 1.8, end: 4.2, text: "<span class='sub-elder sub-shout'>Все к дверям!</span>" },
       { start: 4.5, end: 7.5, text: "<span class='sub-elder sub-shout'>Быстрее! Быстрее!</span>" }
+
     ],
-    "scene2_silence_frame5.mp4": [
-      { start: 1.8, end: 4.8, text: "Свет показал правду. Древесина была мягкой." },
-      { start: 5.0, end: 7.0, text: "Даже ребёнок мог это заметить." },
+    "scene2_silence_frame5.mp4": [],
+    "scene2_silence_frame6.mp4": [
+      { start: 1.8, end: 4.8, text: "Свет показал правду. Дерево было мягким." },
+      { start: 5.0, end: 7.0, text: "Это даже ребёнок заметил бы." },
       { start: 7.2, end: 9.0, text: "Это сделал трус." }
+
     ],
     "scene2_silence_frame7.mp4": [
       { start: 1.5, end: 6.0, text: "Он выбрал молчание могилы, еще до того, как тела остыли." }
+
     ],
-    "scene3_stone_frame1.mp4": [
+    "scene3_stone_frame1.mp4": [],
+    "scene3_stone_frame2.mp4": [],
+    "scene3_stone_frame3.mp4": [],
+    "scene3_stone_frame4.mp4": [
       { start: 0.0, end: 4.0, text: "<span class='sub-shout'>Посмотрите вверх, слепые глупцы! Ваше убежище — это открытая могила!</span>" },
-      { start: 4.5, end: 9.5, text: "Сердцевина этого дуба — не что иное, как опилки и труха от термитов!" }
+      { start: 4.5, end: 9.5, text: "Сердцевина этого дуба — не что иное, как опилки и гниль от термитов!" }
+
     ],
     "scene3_stone_frame5.mp4": [
       { start: 0.0, end: 3.5, text: "<span class='sub-shout'>Физике плевать на ваше святилище!</span>" },
       { start: 4.0, end: 9.0, text: "<span class='sub-shout'>Освободите центральный зал или умрите под ним!</span>" }
+
     ],
     "scene3_stone_frame6.mp4": [
       { start: 0.0, end: 4.5, text: "<span class='sub-elder'>Ты! Предвестник разрухи! Ты уничтожил урожай Пекаря!</span>" },
       { start: 5.0, end: 9.5, text: "<span class='sub-elder'>А теперь вы осмеливаетесь извергать свои зловещие предзнаменования в нашем единственном убежище?</span>" }
+
     ],
     "scene3_stone_frame7.mp4": [
       { start: 0.0, end: 4.0, text: "<span class='sub-elder sub-shout'>Хватайте демона! Бросьте его в метель!</span>" }
+
     ],
     "scene3_stone_frame8.mp4": [
       { start: 0.0, end: 4.0, text: "<span class='sub-shout'>Держи его! Не дай ему сбежать!</span>" },
       { start: 4.5, end: 9.0, text: "<span class='sub-shout'>Заставьте его заплатить! Никакой пощады!</span>" }
+
     ],
-    "scene3_stone_frame9.mp4": [
-      { start: 3.0, end: 9.0, text: "<span class='sub-narrator'>Правда — это лезвие... Если держать его неправильно, оно порежет и того, кто его держит, и того, кто смотрит.</span>" }
+    "scene3_stone_frame9.mp4": [],
+    "scene3_stone_frame10.mp4": [],
+    "scene3_stone_frame11.mp4": [],
+    "scene3_lantern_frame1.mp4": [
+      { start: 3.0, end: 9.0, text: "<span class='sub-narrator'>Правда — это клинок... Если держать его неправильно, он порежет и того, кто им владеет, и того, кто его видит.</span>" }
+
     ],
     "scene3_lantern_frame2.mp4": [
       { start: 4.5, end: 7.0, text: "Он видел гниль..." },
       { start: 7.1, end: 9.5, text: "Он видел конец." }
+
     ],
     "scene3_lantern_frame3.mp4": [
       { start: 0.0, end: 5.5, text: "Старейшина, простите за беспокойство, но сегодня северный ветер жестоко играет с балками." },
       { start: 5.6, end: 9.0, text: "<span class='sub-elder'>Ветер? Говори прямо, мальчик!</span>" }
+
     ],
     "scene3_lantern_frame4.mp4": [
       { start: 0.0, end: 4.5, text: "Северная тяга проходит через пласт дымохода..." },
       { start: 5.0, end: 9.5, text: "Семьи на центральных скамейках начинают дрожать." }
+
     ],
     "scene3_lantern_frame5.mp4": [
       { start: 0.0, end: 9.5, text: "Если мы сейчас передвинем все центральные скамьи к очагам у внешней стены, мы сможем согреть всех детей до утра." }
+
     ],
     "scene3_lantern_frame6.mp4": [
       { start: 1.0, end: 4.5, text: "<span class='sub-elder'>Ты говоришь мудро, парень. Слушай внимательно!</span>" },
       { start: 4.6, end: 9.5, text: "<span class='sub-elder'>Все должны немедленно освободить центральный проход!</span>" }
+
     ],
     "scene3_lantern_frame7.mp4": [
       { start: 4.0, end: 9.0, text: "<span class='sub-narrator'>Благодать дает возможность истине войти в нашу жизнь, не разрушая ее.</span>" }
+
     ],
-    "scene3_lantern_frame8.mp4": [
-      { start: 6.8, end: 9.8, text: "Правда не сломила их. Она спасла их." }
+    "scene3_lantern_frame8.mp4": [],
+    "scene3_lantern_frame9.mp4": [],
+    "scene3_lantern_frame10.mp4": [
+      { start: 6.8, end: 9.8, text: "Правда не сломала их. Она спасла их." }
+
     ],
     "scene3_silence_frame1.mp4": [
       { start: 0.0, end: 7.0, text: "Холод не просто пробирал кожу Элиана... Он проникал в его душу." }
+
     ],
     "scene3_silence_frame2.mp4": [
       { start: 0.0, end: 3.0, text: "Они не хотят света." },
       { start: 5.0, end: 9.0, text: "Разбудите их, и они разорвут вас на части за то, что вы помешали их сну." }
+
     ],
     "scene3_silence_frame3.mp4": [
       { start: 0.0, end: 4.5, text: "Его видение анализировало реальность с мучительной ясностью..." },
       { start: 5.5, end: 9.5, text: "Трещина. Осталось 400 ударов сердца." }
+
     ],
     "scene3_silence_frame4.mp4": [
       { start: 0.0, end: 5.0, text: "Страх способен заглушить даже самые смелые визуальные сигналы..." },
       { start: 5.5, end: 9.5, text: "Прежде чем он успел издать звук, его голос был украден." }
+
     ],
     "scene3_silence_frame5.mp4": [
       { start: 0.0, end: 4.5, text: "Зачем умирать за людей, которые тебя презирают?" },
       { start: 6.5, end: 9.5, text: "Он повернулся спиной к центральному проходу." }
+
     ],
     "scene3_silence_frame6.mp4": [
       { start: 0.0, end: 8.0, text: "500 ударов сердца... 400... 300..." }
+
     ],
     "scene3_silence_frame7.mp4": [
       { start: 1.5, end: 6.0, text: "Узы, которые связывают, никогда не бывают по-настоящему крепкими..." },
       { start: 6.5, end: 9.8, text: "Пока не останется ничего, кроме холодной тишины." }
+
     ],
     "ending_stone_frame1.mp4": [
       { start: 5.0, end: 8.5, text: "Бремя их молчания, наконец, разрушило мир." }
+
     ],
     "ending_stone_frame2.mp4": [
       { start: 3.0, end: 5.0, text: "Мальчик не лгал." },
       { start: 5.2, end: 9.2, text: "Истина — это не слово, а геометрия выживания." }
+
     ],
     "ending_stone_frame3.mp4": [
       { start: 1.8, end: 4.0, text: "Она указала им путь." },
       { start: 5.0, end: 7.0, text: "Не так, как они хотели..." },
       { start: 7.5, end: 9.5, text: "...но так было." }
+
     ],
-    "ending_stone_frame4.mp4": [
+    "ending_stone_frame4.mp4": [],
+    "ending_stone_frame5.mp4": [
       { start: 3.5, end: 5.2, text: "В Свете Истины" },
-      { start: 5.5, end: 9.5, text: "...они наконец увидели мальчика, которого бросили в темноту." }
+      { start: 5.5, end: 9.5, text: "...они наконец увидели мальчика, которого бросили во тьму." }
+
     ],
     "ending_stone_frame6.mp4": [
       { start: 1.0, end: 3.0, text: "<span class='sub-elder'>Так что прости нас.</span>" },
       { start: 5.0, end: 7.5, text: "Острый язык глубоко их порезал..." },
       { start: 7.8, end: 9.8, text: "...только так могло начаться исцеление." }
+
     ],
     "ending_stone_frame7.mp4": [
       { start: 0.8, end: 2.8, text: "Гора затихла." },
       { start: 3.0, end: 4.2, text: "Стены выдержали." },
       { start: 4.5, end: 9.2, text: "Но в тишине большого зала в сердце мальчика назревала буря иного рода." }
+
     ],
     "ending_stone_frame8.mp4": [
       { start: 1.0, end: 4.8, text: "Годами Элиан использовал правду как клинок." },
       { start: 5.2, end: 7.0, text: "Он был прав, да..." },
       { start: 7.2, end: 9.5, text: "...но он был жесток." }
+
     ],
     "ending_stone_frame9.mp4": [
       { start: 4.8, end: 6.5, text: "Я сказал им правду..." },
       { start: 7.0, end: 9.5, text: "...но я подарил им его как рану." }
+
     ],
     "ending_stone_frame10.mp4": [
       { start: 0.2, end: 1.5, text: "Тогда он это увидел." },
       { start: 1.8, end: 5.0, text: "<span class='sub-narrator'>Правда без милосердия — это просто еще один способ сломить человека.</span>" },
       { start: 5.5, end: 9.5, text: "<span class='sub-narrator'>Но правда, сказанная с добротой... это свет, который ведет их домой.</span>" }
+
     ],
-    "ending_stone_frame11.mp4": [
-      { start: 0.2, end: 2.8, text: "<span class='sub-narrator'>В следующий раз я буду вести вас со светом.</span>" },
-      { start: 3.0, end: 5.2, text: "Мальчика с зазубренным языком не было." },
-      { start: 5.4, end: 9.5, text: "На его месте сидел молодой человек, который наконец понял вес своих слов." }
-    ],
-    "ending_stone_frame13.mp4": [
-      { start: 3.8, end: 7.5, text: "И впервые в Оукхейвене правда не причинила боли..." },
-      { start: 7.8, end: 9.5, text: "...она зажила." }
-    ],
-    "ending_lantern_frame1.mp4": [
-      { start: 2.5, end: 4.2, text: "Правда не разрушила дом." },
-      { start: 4.3, end: 7.2, text: "Она лишь показала, где дом уже был разрушен." }
-    ],
-    "ending_lantern_frame2.mp4": [
-      { start: 1.5, end: 4.0, text: "В тот момент они увидели не предвестника гибели..." },
-      { start: 4.1, end: 6.5, text: "...а пастырем света." }
-    ],
-    "ending_lantern_frame3.mp4": [
-      { start: 3.5, end: 5.5, text: "<span class='sub-elder'>Ты спас нам жизнь, Элиан.</span>" },
-      { start: 5.6, end: 9.5, text: "<span class='sub-elder'>Мы были слепы к гнили, но ты дал нам глаза, чтобы видеть.</span>" }
-    ],
-    "ending_lantern_frame4.mp4": [
-      { start: 0.5, end: 3.0, text: "<span class='sub-narrator'>Истина — это путеводная звезда, а не клинок.</span>" },
-      { start: 3.1, end: 5.5, text: "<span class='sub-narrator'>Когда это сказано с добротой, это не ранит...</span>" },
-      { start: 5.6, end: 8.8, text: "<span class='sub-narrator'>...она освещает путь домой.</span>" }
-    ],
-    "ending_lantern_frame6.mp4": [
-      { start: 1.0, end: 5.5, text: "И вот, путь фонарей привел его именно туда, где ему нужно было быть." },
-      { start: 6.0, end: 9.2, text: "Не в пункт назначения... а к соседу." }
-    ],
-    "ending_silence_frame1.mp4": [
-      { start: 0.8, end: 2.5, text: "Он был в безопасности." },
-      { start: 2.6, end: 4.0, text: "Он был целым." },
-      { start: 4.2, end: 8.0, text: "Он был проклят... Он был проклят." }
-    ],
-    "ending_silence_frame3.mp4": [
-      { start: 5.0, end: 8.5, text: "<span class='sub-shout'>Я позволил крыше раздавить их...</span>" }
-    ],
-    "ending_silence_frame3_b_snow_shiver.mp4": [],
-    "intro_01_childhood_curse.mp4": [
-      { start: 1.0, end: 3.4, text: "Я не видел, чего желали люди." },
-      { start: 3.6, end: 6.0, text: "Я видел только то, что было." }
-    ],
-    "scene2_stone_frame3.mp4": [
-      { start: 0.8, end: 3.5, text: "Элиан слышал то, что другие игнорировали." },
-      { start: 3.8, end: 9.5, text: "Звук фундамента, рушащегося под тяжестью собственного молчания." }
-    ],
-    "scene2_lantern_frame1.mp4": [
-      { start: 1.0, end: 2.5, text: "<span class='sub-narrator'>Мудрость</span>" },
-      { start: 3.5, end: 9.0, text: "<span class='sub-narrator'>Мудрость слышит шепот разрушения, прежде чем он превратится в рёв.</span>" }
-    ],
-    "scene2_lantern_frame5.mp4": [
-      { start: 2.0, end: 4.5, text: "<span class='sub-elder'>Нам тепло, и мы целы.</span>" },
-      { start: 4.8, end: 9.5, text: "<span class='sub-elder'>Вести — значит направлять других к безопасности... так мягко, чтобы они думали, что сами выбрали этот путь.</span>" }
-    ],
-    "scene2_silence_frame3.mp4": [
-      { start: 3.0, end: 5.0, text: "Торт был предупреждением." },
-      { start: 5.2, end: 7.5, text: "Зал... Зал был ценой." }
-    ],
-    "scene2_silence_frame6.mp4": [
-      { start: 1.8, end: 4.8, text: "Свет показал правду. Дерево было мягким." },
-      { start: 5.0, end: 7.0, text: "Это даже ребёнок заметил бы." },
-      { start: 7.2, end: 9.0, text: "Это сделал трус." }
-    ],
-    "scene3_stone_frame2.mp4": [
-    ],
-    "scene3_stone_frame3.mp4": [
-    ],
-    "scene3_stone_frame4.mp4": [
-      { start: 0.0, end: 4.0, text: "<span class='sub-shout'>Посмотрите вверх, слепые глупцы! Ваше убежище — это открытая могила!</span>" },
-      { start: 4.5, end: 9.5, text: "Сердцевина этого дуба — не что иное, как опилки и гниль от термитов!" }
-    ],
-    "scene3_stone_frame10.mp4": [
-    ],
-    "scene3_stone_frame11.mp4": [
-    ],
-    "scene3_lantern_frame1.mp4": [
-      { start: 3.0, end: 9.0, text: "<span class='sub-narrator'>Правда — это клинок... Если держать его неправильно, он порежет и того, кто им владеет, и того, кто его видит.</span>" }
-    ],
-    "scene3_lantern_frame9.mp4": [
-    ],
-    "scene3_lantern_frame10.mp4": [
-      { start: 6.8, end: 9.8, text: "Правда не сломала их. Она спасла их." }
-    ],
-    "ending_stone_frame5.mp4": [
-      { start: 3.5, end: 5.2, text: "В Свете Истины" },
-      { start: 5.5, end: 9.5, text: "...они наконец увидели мальчика, которого бросили во тьму." }
-    ],
+    "ending_stone_frame11.mp4": [],
     "ending_stone_frame12.mp4": [
       { start: 0.2, end: 2.8, text: "<span class='sub-narrator'>В следующий раз я буду вести вас со светом.</span>" },
       { start: 3.0, end: 5.2, text: "Мальчик с зазубренным языком исчез." },
       { start: 5.4, end: 9.5, text: "На его месте сидел молодой человек, который наконец понял вес своих слов." }
+
     ],
+    "ending_stone_frame13.mp4": [
+      { start: 3.8, end: 7.5, text: "И впервые в Оукхейвене правда не причинила боли..." },
+      { start: 7.8, end: 9.5, text: "...она зажила." }
+
+    ],
+    "ending_lantern_frame1.mp4": [
+      { start: 2.5, end: 4.2, text: "Правда не разрушила дом." },
+      { start: 4.3, end: 7.2, text: "Она лишь показала, где дом уже был разрушен." }
+
+    ],
+    "ending_lantern_frame2.mp4": [
+      { start: 1.5, end: 4.0, text: "В тот момент они увидели не предвестника гибели..." },
+      { start: 4.1, end: 6.5, text: "...а пастырем света." }
+
+    ],
+    "ending_lantern_frame3.mp4": [
+      { start: 3.5, end: 5.5, text: "<span class='sub-elder'>Ты спас нам жизнь, Элиан.</span>" },
+      { start: 5.6, end: 9.5, text: "<span class='sub-elder'>Мы были слепы к гнили, но ты дал нам глаза, чтобы видеть.</span>" }
+
+    ],
+    "ending_lantern_frame4.mp4": [],
     "ending_lantern_frame5.mp4": [
       { start: 0.5, end: 3.0, text: "<span class='sub-narrator'>Истина — это путеводная звезда, а не клинок.</span>" },
       { start: 3.1, end: 5.5, text: "<span class='sub-narrator'>Когда это сказано с добротой, это не ранит...</span>" },
       { start: 5.6, end: 8.8, text: "<span class='sub-narrator'>...она освещает путь домой.</span>" }
+
     ],
+    "ending_lantern_frame6.mp4": [
+      { start: 1.0, end: 5.5, text: "И вот, путь фонарей привел его именно туда, где ему нужно было быть." },
+      { start: 6.0, end: 9.2, text: "Не в пункт назначения... а к соседу." }
+
+    ],
+    "ending_silence_frame1.mp4": [],
     "ending_silence_frame2.mp4": [
       { start: 0.8, end: 2.5, text: "Он был в безопасности." },
       { start: 2.6, end: 4.0, text: "Он был целым." },
       { start: 4.2, end: 8.0, text: "Он был проклят... Он был проклят." }
+
     ],
+    "ending_silence_frame3.mp4": [
+      { start: 5.0, end: 8.5, text: "<span class='sub-shout'>Я позволил крыше раздавить их...</span>" }
+
+    ],
+    "ending_silence_frame3_b_snow_shiver.mp4": [],
     "ending_silence_frame4.mp4": [
       { start: 4.0, end: 6.2, text: "Путь к Тишине — долгий..." },
       { start: 6.3, end: 9.0, text: "...а Элиан проходит его в одиночку." }
-    ],
+
+    ]
   }
 };
 
@@ -1148,6 +1167,7 @@ const gameTranslations = {
     mainMenu: "Main menu",
     pauseMenuActions: "Pause menu actions",
     detectingPlatform: "DETECTING PLATFORM...",
+    restartUpdate: "RESTART TO UPDATE",
     platformDesktop: "DESKTOP CLIENT // SYSTEM ACTIVE",
     platformMobile: "MOBILE CLIENT // CAPACITOR",
     platformWeb: "WEB BROWSER // CLIENT",
@@ -1209,6 +1229,16 @@ const gameTranslations = {
     creditsTitle: "PROJECT CREDITS",
     achievements: "ACHIEVEMENTS",
     achievementsArchive: "SYSTEM // RECORDS & TROPHIES",
+    achievementViews: "Achievement views",
+    achievementList: "ACHIEVEMENTS",
+    achievementGuide: "27 ENDING GUIDE",
+    achievementGuideHint: "Each three-choice route unlocks its matching personality achievement.",
+    guideLocked: "LOCKED",
+    guideUnlocked: "UNLOCKED",
+    guideProgress: "{unlocked} / 27 UNLOCKED",
+    stoneChoice: "STONE",
+    lanternChoice: "LANTERN",
+    silenceChoice: "SILENCE",
     achievementUnlocked: "ACHIEVEMENT UNLOCKED //",
     language: "LANGUAGE",
     languageSub: "INTERFACE & SUBTITLES LOCALE",
@@ -1236,6 +1266,7 @@ const gameTranslations = {
     mainMenu: "القائمة الرئيسية",
     pauseMenuActions: "أوامر قائمة الإيقاف",
     detectingPlatform: "جارٍ اكتشاف المنصة...",
+    restartUpdate: "أعد التشغيل للتحديث",
     platformDesktop: "عميل سطح المكتب // النظام نشط",
     platformMobile: "عميل الهاتف // Capacitor",
     platformWeb: "متصفح الويب // العميل",
@@ -1296,6 +1327,16 @@ const gameTranslations = {
     creditsTitle: "فريق المشروع",
     achievements: "الإنجازات",
     achievementsArchive: "النظام // السجلات والجوائز",
+    achievementViews: "طرق عرض الإنجازات",
+    achievementList: "الإنجازات",
+    achievementGuide: "دليل النهايات الـ27",
+    achievementGuideHint: "كل مسار من ثلاثة اختيارات يفتح إنجاز نمط الشخصية المطابق له.",
+    guideLocked: "مقفل",
+    guideUnlocked: "مفتوح",
+    guideProgress: "تم فتح {unlocked} من 27",
+    stoneChoice: "الحجر",
+    lanternChoice: "الفانوس",
+    silenceChoice: "الصمت",
     achievementUnlocked: "تم فتح إنجاز //",
     language: "اللغة",
     languageSub: "لغة الواجهة والترجمات",
@@ -1323,6 +1364,7 @@ const gameTranslations = {
     mainMenu: "Главное меню",
     pauseMenuActions: "Действия меню паузы",
     detectingPlatform: "ОПРЕДЕЛЕНИЕ ПЛАТФОРМЫ...",
+    restartUpdate: "ПЕРЕЗАПУСК ДЛЯ ОБНОВЛЕНИЯ",
     platformDesktop: "КЛИЕНТ ПК // СИСТЕМА АКТИВНА",
     platformMobile: "МОБИЛЬНЫЙ КЛИЕНТ // CAPACITOR",
     platformWeb: "БРАУЗЕР // КЛИЕНТ",
@@ -1383,6 +1425,16 @@ const gameTranslations = {
     creditsTitle: "АВТОРЫ ПРОЕКТА",
     achievements: "ДОСТИЖЕНИЯ",
     achievementsArchive: "СИСТЕМА // ЗАПИСИ И НАГРАДЫ",
+    achievementViews: "Варианты просмотра достижений",
+    achievementList: "ДОСТИЖЕНИЯ",
+    achievementGuide: "ГИД ПО 27 ФИНАЛАМ",
+    achievementGuideHint: "Каждый маршрут из трёх решений открывает соответствующее достижение личности.",
+    guideLocked: "ЗАКРЫТО",
+    guideUnlocked: "ОТКРЫТО",
+    guideProgress: "ОТКРЫТО: {unlocked} ИЗ 27",
+    stoneChoice: "КАМЕНЬ",
+    lanternChoice: "ФОНАРЬ",
+    silenceChoice: "МОЛЧАНИЕ",
     achievementUnlocked: "ДОСТИЖЕНИЕ РАЗБЛОКИРОВАНО //",
     language: "ЯЗЫК",
     languageSub: "ЯЗЫК ИНТЕРФЕЙСА И СУБТИТРОВ",
@@ -1617,6 +1669,56 @@ function renderAchievementsList() {
   });
 }
 
+function renderAchievementGuide() {
+  const list = document.getElementById("achievement-guide-list");
+  const progress = document.getElementById("achievement-guide-progress");
+  if (!list || !progress) return;
+
+  const language = normalizeLanguage(gameSettings.language);
+  const choiceLabels = {
+    stone: getTranslation("stoneChoice"),
+    lantern: getTranslation("lanternChoice"),
+    silence: getTranslation("silenceChoice")
+  };
+  const unlockedCount = matrixAchievements.filter((achievement) =>
+    gameAchievements.some((item) => item.id === achievement.id && item.unlocked)
+  ).length;
+  progress.textContent = getTranslation("guideProgress").replace("{unlocked}", String(unlockedCount));
+  list.replaceChildren();
+
+  availablePatternsList.forEach((patternKey) => {
+    const achievementId = `matrix_${patternKey}`;
+    const achievement = gameAchievements.find((item) => item.id === achievementId);
+    const profile = personalityProfiles[patternKey];
+    if (!achievement || !profile) return;
+
+    const unlocked = achievement.unlocked === true;
+    const card = document.createElement("article");
+    card.className = `achievement-card route-guide-card${unlocked ? " unlocked" : ""}`;
+
+    const icon = document.createElement("div");
+    icon.className = "achievement-icon";
+    icon.textContent = unlocked ? "✦" : "⌖";
+
+    const info = document.createElement("div");
+    info.className = "achievement-info";
+    const title = document.createElement("span");
+    title.className = "achievement-title";
+    title.textContent = achievement.title[language] || achievement.title.en;
+
+    const route = document.createElement("span");
+    route.className = "route-guide-path";
+    route.textContent = patternKey.split("-").map((choice) => choiceLabels[choice]).join(" → ");
+
+    const status = document.createElement("span");
+    status.className = "route-guide-status";
+    status.textContent = getTranslation(unlocked ? "guideUnlocked" : "guideLocked");
+    info.append(title, route, status);
+    card.append(icon, info);
+    list.appendChild(card);
+  });
+}
+
 const decisionTranslations = {
   en: {
     cake_event: {
@@ -1779,7 +1881,10 @@ function updateUITexts() {
   if (achievementsTag) achievementsTag.textContent = getTranslation("achievementsArchive");
   const achievementsClose = document.getElementById("btn-achievements-close");
   if (achievementsClose) achievementsClose.textContent = getTranslation("return");
-  if (achievementsMenu?.classList.contains("active")) renderAchievementsList();
+  if (achievementsMenu?.classList.contains("active")) {
+    renderAchievementsList();
+    if (!document.getElementById("achievement-guide-container")?.hidden) renderAchievementGuide();
+  }
 
   const changelogEntries = {
     en: [
@@ -1855,15 +1960,14 @@ function updateUITexts() {
       "Добавлена строгая защита клавиши Escape во время запуска повествования."
     ]
   };
-  document.querySelectorAll(".log-list li").forEach((element, index) => {
-    if (element.closest('[data-version="1.1.5"]')) return;
+  document.querySelectorAll('.log-entry:not([data-version="1.1.5"]):not([data-version="1.1.7"]) .log-list li').forEach((element, index) => {
     const entries = changelogEntries[gameSettings.language] || changelogEntries.en;
     if (entries[index]) element.textContent = entries[index];
   });
   const changelogDates = {
-    en: ["NOVEMBER 2026 // RELEASE", "NOVEMBER 2026 // PATCH", "OCTOBER 2026 // PATCH", "OCTOBER 2026 // PATCH", "OCTOBER 2026 // PATCH", "OCTOBER 2026 // PATCH", "OCTOBER 2026 // STABLE"],
-    ar: ["نوفمبر 2026 // إصدار", "نوفمبر 2026 // تحديث", "أكتوبر 2026 // تحديث", "أكتوبر 2026 // تحديث", "أكتوبر 2026 // تحديث", "أكتوبر 2026 // تحديث", "أكتوبر 2026 // مستقر"],
-    ru: ["НОЯБРЬ 2026 // РЕЛИЗ", "НОЯБРЬ 2026 // ПАТЧ", "ОКТЯБРЬ 2026 // ПАТЧ", "ОКТЯБРЬ 2026 // ПАТЧ", "ОКТЯБРЬ 2026 // ПАТЧ", "ОКТЯБРЬ 2026 // ПАТЧ", "ОКТЯБРЬ 2026 // СТАБИЛЬНАЯ ВЕРСИЯ"]
+    en: ["DECEMBER 2026 // RELEASE", "NOVEMBER 2026 // RELEASE", "NOVEMBER 2026 // PATCH", "OCTOBER 2026 // PATCH", "OCTOBER 2026 // PATCH", "OCTOBER 2026 // PATCH", "OCTOBER 2026 // PATCH", "OCTOBER 2026 // STABLE"],
+    ar: ["ديسمبر 2026 // إصدار", "نوفمبر 2026 // إصدار", "نوفمبر 2026 // تحديث", "أكتوبر 2026 // تحديث", "أكتوبر 2026 // تحديث", "أكتوبر 2026 // تحديث", "أكتوبر 2026 // تحديث", "أكتوبر 2026 // مستقر"],
+    ru: ["ДЕКАБРЬ 2026 // РЕЛИЗ", "НОЯБРЬ 2026 // РЕЛИЗ", "НОЯБРЬ 2026 // ПАТЧ", "ОКТЯБРЬ 2026 // ПАТЧ", "ОКТЯБРЬ 2026 // ПАТЧ", "ОКТЯБРЬ 2026 // ПАТЧ", "ОКТЯБРЬ 2026 // ПАТЧ", "ОКТЯБРЬ 2026 // СТАБИЛЬНАЯ ВЕРСИЯ"]
   };
   const dates = changelogDates[gameSettings.language] || changelogDates.en;
   document.querySelectorAll(".log-date").forEach((element, index) => {
@@ -1874,10 +1978,10 @@ function updateUITexts() {
       "Enhanced psych-matrix precision across all 27 narrative endings, improving branching and transitions.",
       "Reviewed Arabic, English, and Russian subtitle dictionaries with refined cinematic timing synchronization.",
       "Added cyberpunk visual elements, cyber-glitch effects, and holographic HUD overlays to menus and settings.",
-      "Re-architected video sequence caching in preload_2.js to reduce latency and transition stuttering.",
-      "Optimized Electron resource consumption in package_2.json for Fullscreen and Borderless modes.",
+      "Re-architected video sequence caching in preload.js to reduce latency and transition stuttering.",
+      "Optimized Electron resource consumption in package.json for Fullscreen and Borderless modes.",
       "Improved the electron-updater protocol for seamless future release installation.",
-      "Resolved subtitle desynchronization during rapid transitions between critical choices in script_4.js.",
+      "Resolved subtitle desynchronization during rapid transitions between critical choices in script.js.",
       "Fixed occasional screen tearing on high-refresh-rate displays.",
       "Fixed a rare save-state restoration issue across branching checkpoints."
     ],
@@ -1885,10 +1989,10 @@ function updateUITexts() {
       "تحسين دقة المصفوفة النفسية عبر النهايات السردية الـ27 لتحسين التفرعات والانتقالات.",
       "مراجعة قواميس الترجمة العربية والإنجليزية والروسية مع ضبط التزامن السينمائي بدقة.",
       "إضافة عناصر بصرية سايبر بانك وتأثيرات تشويش رقمية وطبقات HUD هولوغرافية للقوائم والإعدادات.",
-      "إعادة تصميم تخزين تسلسلات الفيديو في preload_2.js لتقليل التأخير والتقطّع أثناء الانتقالات.",
-      "تحسين استهلاك موارد Electron في package_2.json لوضعي ملء الشاشة وبلا حدود.",
+      "إعادة تصميم تخزين تسلسلات الفيديو في preload.js لتقليل التأخير والتقطّع أثناء الانتقالات.",
+      "تحسين استهلاك موارد Electron في package.json لوضعي ملء الشاشة وبلا حدود.",
       "تحسين بروتوكول electron-updater لضمان تثبيت سلس للإصدارات المستقبلية.",
-      "إصلاح عدم تزامن الترجمة أثناء الانتقالات السريعة بين القرارات المهمة في script_4.js.",
+      "إصلاح عدم تزامن الترجمة أثناء الانتقالات السريعة بين القرارات المهمة في script.js.",
       "إصلاح تمزق الشاشة الذي كان يظهر أحياناً على الشاشات ذات معدل التحديث العالي.",
       "إصلاح خلل نادر في استعادة الحفظ عبر نقاط التحقق المتفرعة."
     ],
@@ -1896,10 +2000,10 @@ function updateUITexts() {
       "Повышена точность психоматрицы для всех 27 сюжетных финалов, улучшены ветвления и переходы.",
       "Проверены словари арабских, английских и русских субтитров, уточнена синхронизация таймингов.",
       "Добавлены киберпанк-элементы, цифровые глитч-эффекты и голографические HUD-слои в меню и настройках.",
-      "Переработано кэширование видеопоследовательностей в preload_2.js для снижения задержек и рывков.",
-      "Оптимизировано потребление ресурсов Electron в package_2.json для полноэкранного режима и режима без рамки.",
+      "Переработано кэширование видеопоследовательностей в preload.js для снижения задержек и рывков.",
+      "Оптимизировано потребление ресурсов Electron в package.json для полноэкранного режима и режима без рамки.",
       "Повышена стабильность electron-updater для плавной установки будущих релизов.",
-      "Исправлена рассинхронизация субтитров при быстрых переходах между важными решениями в script_4.js.",
+      "Исправлена рассинхронизация субтитров при быстрых переходах между важными решениями в script.js.",
       "Исправлено периодическое tearing-искажение на дисплеях с высокой частотой обновления.",
       "Исправлена редкая ошибка восстановления сохранений в разветвлённых контрольных точках."
     ]
@@ -1907,6 +2011,33 @@ function updateUITexts() {
   const v115Entries = v115[gameSettings.language] || v115.en;
   document.querySelectorAll('[data-version="1.1.5"] .log-list li').forEach((element, index) => {
     if (v115Entries[index]) element.textContent = v115Entries[index];
+  });
+  const v117 = {
+    en: [
+      "Reordered cinematic playback to match the approved 79-clip story sequence.",
+      "Improved continuity between story acts and refined branch transitions.",
+      "Added an in-game guide for all 27 personality routes, with choice combinations and unlock status.",
+      "Localized the route guide in Arabic and Russian, including right-to-left Arabic layout.",
+      "Improved save compatibility after the story sequence update."
+    ],
+    ar: [
+      "إعادة ترتيب تشغيل المشاهد السينمائية ليتوافق مع تسلسل القصة المعتمد المكوّن من 79 مقطعاً.",
+      "تحسين الترابط بين فصول القصة وصقل الانتقالات بين الفروع.",
+      "إضافة دليل داخل اللعبة للمسارات الشخصية الـ27، يعرض تركيبات الاختيارات وحالة فتح الإنجاز.",
+      "ترجمة دليل المسارات إلى العربية والروسية، مع دعم اتجاه الكتابة من اليمين إلى اليسار للعربية.",
+      "تحسين توافق ملفات الحفظ بعد تحديث تسلسل القصة."
+    ],
+    ru: [
+      "Кинематографические сцены перестроены в соответствии с утверждённой последовательностью из 79 видеоклипов.",
+      "Улучшена связность актов и переходы между сюжетными ветвями.",
+      "Добавлен внутриигровой справочник по всем 27 маршрутам личности с комбинациями выборов и статусом достижений.",
+      "Справочник маршрутов переведён на арабский и русский языки; для арабского текста включено направление справа налево.",
+      "Улучшена совместимость сохранений после изменения последовательности сюжета."
+    ]
+  };
+  const v117Entries = v117[gameSettings.language] || v117.en;
+  document.querySelectorAll('[data-version="1.1.7"] .log-list li').forEach((element, index) => {
+    if (v117Entries[index]) element.textContent = v117Entries[index];
   });
   const versionPrefix = { en: "VERSION", ar: "الإصدار", ru: "ВЕРСИЯ" }[gameSettings.language] || "VERSION";
   document.querySelectorAll(".log-version").forEach((element) => {
@@ -1975,6 +2106,7 @@ const quitConfirmModal = document.getElementById("quit-confirm-modal");
 const btnQuitCancel = document.getElementById("btn-quit-cancel");
 const btnQuitConfirm = document.getElementById("btn-quit-confirm");
 const btnVersionLog = document.getElementById("btn-version-log");
+const btnRestartUpdate = document.getElementById("btn-restart-update");
 const updateLogModal = document.getElementById("update-log-modal");
 const btnUpdateLogClose = document.getElementById("btn-update-log-close");
 const webShutdownScreen = document.getElementById("web-shutdown-screen");
@@ -2005,7 +2137,9 @@ function applyVideoAudioSettings() {
 
 const isDesktopApp = Platform.isElectron();
 const isCapacitorApp = Platform.isCapacitor();
-const CURRENT_VERSION = "1.1.5";
+// نسخة الويب/الموبايل: حدّث هذا الرقم يدوياً. في Electron يُقرأ تلقائياً من package.json
+const FALLBACK_VERSION = "1.1.7";
+const CURRENT_VERSION = (isDesktopApp && window.desktopAPI.version) || FALLBACK_VERSION;
 const GITHUB_REPO = "BO1MA/TBJT";
 const statusIndicator = document.getElementById("version-status-indicator");
 const currentVersionDisplay = document.getElementById("current-version-display");
@@ -2078,14 +2212,24 @@ async function checkGitHubReleases() {
   }
 }
 
+let pendingUpdateVersion = null;
+
+function updateRestartUpdateButton() {
+  if (btnRestartUpdate) btnRestartUpdate.hidden = !pendingUpdateVersion;
+}
+
 function handleUpdateStatus(data) {
-  if (data.status === "available" || data.status === "downloading" || data.status === "ready") {
+  if (data.status === "available" || data.status === "downloading") {
     setUpdateBadgeStatus(1);
-    if (data.status === "ready") {
-      window.setTimeout(openUpdateLog, 500);
-    }
   } else if (data.status === "up-to-date") {
     setUpdateBadgeStatus(0);
+  } else if (data.status === "ready") {
+    // لا نقاطع اللاعب أثناء مشهد أو قرار: يظهر زر إعادة التشغيل في القائمة الرئيسية فقط
+    pendingUpdateVersion = data.version || true;
+    setUpdateBadgeStatus(1);
+    updateRestartUpdateButton();
+  } else if (data.status === "error" || data.status === "offline") {
+    console.warn("Updater status:", data.status, data.message || "");
   }
 }
 
@@ -2168,6 +2312,7 @@ function setGameLanguage(language) {
   const selectedLanguage = normalizeLanguage(language);
   gameSettings.language = selectedLanguage;
   document.documentElement.setAttribute("dir", selectedLanguage === "ar" ? "rtl" : "ltr");
+  document.documentElement.setAttribute("lang", selectedLanguage);
   if (languageSelect) languageSelect.value = selectedLanguage;
   updateUITexts();
   saveSettings();
@@ -2316,7 +2461,7 @@ function setAudioProfile(mode) {
 
 function openSettings() {
   settingsMenu.classList.add("active");
-  btnFullscreenToggle.textContent = document.fullscreenElement ? "DISABLE" : "ENABLE";
+  btnFullscreenToggle.textContent = document.fullscreenElement ? getTranslation("disableFullscreen") : getTranslation("enableFullscreen");
 }
 
 function closeSettings() {
@@ -2741,14 +2886,48 @@ const personalityProfiles = {
 };
 
 const availablePatternsList = Object.keys(personalityProfiles);
+const russianMatrixTitles = {
+  "stone-stone-stone": "НЕСГИБАЕМЫЙ ПРОМЕТЕЙ",
+  "stone-stone-lantern": "ПЕРЕРОЖДЁННЫЙ КРИТИК",
+  "stone-stone-silence": "ИЗМУЧЕННАЯ КАССАНДРА",
+  "stone-silence-stone": "РАССЧИТАННЫЙ УДАР",
+  "stone-silence-lantern": "РАНЕНЫЙ СПАСИТЕЛЬ",
+  "stone-silence-silence": "СЛОМЛЕННЫЙ ОРАКУЛ",
+  "stone-lantern-stone": "ПАРАДОКСАЛЬНЫЙ БУНТАРЬ",
+  "stone-lantern-lantern": "СТРОИТЕЛЬ-МУЧЕНИК",
+  "stone-lantern-silence": "РАЗОЧАРОВАННЫЙ ХРАНИТЕЛЬ",
+  "lantern-stone-stone": "ТЕРПЕЛИВЫЙ ВУЛКАН",
+  "lantern-stone-lantern": "МАСТЕР ШАХМАТ",
+  "lantern-stone-silence": "ПРАГМАТИЧНЫЙ ПРИЗРАК",
+  "lantern-lantern-stone": "ЗАГНАННЫЙ В УГОЛ ПАСТЫРЬ",
+  "lantern-lantern-lantern": "ВОПЛОЩЕНИЕ БЛАГОДАТИ",
+  "lantern-lantern-silence": "ТИХАЯ ТЕНЬ",
+  "lantern-silence-stone": "ЩИТ ВО ТЬМЕ",
+  "lantern-silence-lantern": "НЕУТОМИМЫЙ ЦЕЛИТЕЛЬ",
+  "lantern-silence-silence": "ОДИНОКИЙ МОНАХ",
+  "silence-stone-stone": "ПРОБУДИВШИЙСЯ СПЯЩИЙ",
+  "silence-stone-lantern": "ПРОБУДИВШИЙСЯ ЦЕЛИТЕЛЬ",
+  "silence-stone-silence": "ВСПЫШКА В БУРЕ",
+  "silence-lantern-stone": "НЕОХОТНЫЙ ЗАЩИТНИК",
+  "silence-lantern-lantern": "МЯГКАЯ ТЕНЬ",
+  "silence-lantern-silence": "ЗРИТЕЛЬ СУДЬБЫ",
+  "silence-silence-stone": "ПОСЛЕДНИЙ БУНТ",
+  "silence-silence-lantern": "ТАЙНАЯ ХЛЕБНАЯ КРОШКА",
+  "silence-silence-silence": "ЛЕДЯНОЙ МОНОЛИТ"
+};
 const matrixAchievements = availablePatternsList.map((patternKey) => {
   const profile = personalityProfiles[patternKey];
+  const title = {
+    ...profile.title,
+    ru: russianMatrixTitles[patternKey]
+  };
   return {
     id: `matrix_${patternKey}`,
-    title: profile.title,
+    title,
     desc: {
       en: `Unlock ${profile.id}: ${profile.title.en}`,
-      ar: `افتح ${profile.id}: ${profile.title.ar}`
+      ar: `افتح ${profile.id}: ${profile.title.ar}`,
+      ru: `Откройте ${profile.id}: ${title.ru}`
     }
   };
 });
@@ -2780,10 +2959,10 @@ function getPersonalityResult(history) {
   const language = normalizeLanguage(gameSettings.language);
 
   return {
-    keyDisplay: `${k1.toUpperCase()} // ${k2.toUpperCase()} // ${k3.toUpperCase()}`,
+    keyDisplay: [k1, k2, k3].map((choice) => getTranslation(`${choice}Choice`)).join(" // "),
     data: {
       id: profile.id,
-      title: profile.title[language] || profile.title.en,
+      title: profile.title[language] || (language === "ru" ? russianMatrixTitles[key] : profile.title.en),
       traits: profile.traits[language] || profile.traits.en,
       desc: profile.desc[language] || profile.desc.en
     }
@@ -2868,6 +3047,7 @@ function saveProgressFrame(data) {
   const currentSave = {
     inProgress: true,
     isCompleted: false,
+    storyOrderVersion: STORY_ORDER_VERSION,
     scores: { ...state },
     sequenceName: data.sequenceName || null,
     frameIndex: data.frameIndex !== undefined ? data.frameIndex : 0,
@@ -2932,6 +3112,7 @@ function showMainMenu() {
   dbhOverlay.classList.remove("active");
   pauseMenu.classList.remove("active");
   updateContinueButtonVisibility();
+  updateRestartUpdateButton();
   mainMenu.classList.add("active");
 
   player.src = "videos/boot_03_menu_background.mp4";
@@ -3009,6 +3190,10 @@ window.addEventListener("keydown", (e) => {
     closeUpdateLog();
     return;
   }
+  if (e.key === "Escape" && achievementsMenu.classList.contains("active")) {
+    closeAchievements();
+    return;
+  }
   if (e.key === "Escape" && quitConfirmModal.classList.contains("active")) {
     quitConfirmModal.classList.remove("active");
     return;
@@ -3067,14 +3252,14 @@ btnFullscreenToggle.addEventListener("click", async () => {
     } else {
       await document.documentElement.requestFullscreen();
     }
-    btnFullscreenToggle.textContent = document.fullscreenElement ? "DISABLE" : "ENABLE";
+    btnFullscreenToggle.textContent = document.fullscreenElement ? getTranslation("disableFullscreen") : getTranslation("enableFullscreen");
   } catch (error) {
     console.warn("Fullscreen change was not available:", error);
   }
 });
 
 document.addEventListener("fullscreenchange", () => {
-  btnFullscreenToggle.textContent = document.fullscreenElement ? "DISABLE" : "ENABLE";
+  btnFullscreenToggle.textContent = document.fullscreenElement ? getTranslation("disableFullscreen") : getTranslation("enableFullscreen");
 });
 
 btnSettingsClose.addEventListener("click", closeSettings);
@@ -3089,8 +3274,26 @@ btnCredits.addEventListener("click", openCredits);
 btnCreditsClose.addEventListener("click", closeCredits);
 
 function openAchievements() {
+  setAchievementView("list");
   renderAchievementsList();
   achievementsMenu.classList.add("active");
+}
+
+function setAchievementView(view) {
+  const isGuide = view === "guide";
+  const list = document.getElementById("achievements-list-container");
+  const guide = document.getElementById("achievement-guide-container");
+  const listTab = document.getElementById("achievement-list-tab");
+  const guideTab = document.getElementById("achievement-guide-tab");
+  if (!list || !guide || !listTab || !guideTab) return;
+
+  list.hidden = isGuide;
+  guide.hidden = !isGuide;
+  listTab.classList.toggle("active", !isGuide);
+  guideTab.classList.toggle("active", isGuide);
+  listTab.setAttribute("aria-pressed", String(!isGuide));
+  guideTab.setAttribute("aria-pressed", String(isGuide));
+  if (isGuide) renderAchievementGuide();
 }
 
 function closeAchievements() {
@@ -3098,6 +3301,8 @@ function closeAchievements() {
 }
 
 btnAchievements.addEventListener("click", openAchievements);
+document.getElementById("achievement-list-tab").addEventListener("click", () => setAchievementView("list"));
+document.getElementById("achievement-guide-tab").addEventListener("click", () => setAchievementView("guide"));
 btnAchievementsClose.addEventListener("click", closeAchievements);
 
 function openUpdateLog() {
@@ -3139,6 +3344,13 @@ btnQuitConfirm.addEventListener("click", () => {
 });
 
 btnVersionLog.addEventListener("click", openUpdateLog);
+if (btnRestartUpdate) {
+  btnRestartUpdate.addEventListener("click", () => {
+    if (isDesktopApp && window.desktopAPI.restartForUpdate) {
+      window.desktopAPI.restartForUpdate();
+    }
+  });
+}
 btnVersionLog.addEventListener("keydown", (event) => {
   if (event.key === "Enter" || event.key === " ") {
     event.preventDefault();
@@ -3223,6 +3435,21 @@ function playSequence(sequenceName, onComplete, startFrameIndex = 0, stopAfterFr
   loadAndPlaySequenceClip(sequenceName, onComplete);
 }
 
+// تسخين كاش المقطع التالي في عنصر فيديو مخفي لتقليل الفجوة بين المقاطع
+const preloadVideo = document.createElement("video");
+preloadVideo.preload = "auto";
+preloadVideo.muted = true;
+let lastPreloadedSource = null;
+
+function preloadNextClip() {
+  if (!activeSequence) return;
+  const nextSource = activeSequence[activeSequenceIndex + 1];
+  if (!nextSource || nextSource === lastPreloadedSource) return;
+  lastPreloadedSource = nextSource;
+  preloadVideo.src = nextSource;
+  preloadVideo.load();
+}
+
 function loadAndPlaySequenceClip(sequenceName, onComplete) {
   if (subtitleBox) subtitleBox.classList.remove("show");
 
@@ -3236,6 +3463,7 @@ function loadAndPlaySequenceClip(sequenceName, onComplete) {
 
   const source = activeSequence[activeSequenceIndex];
   player.src = source;
+  player.addEventListener("canplaythrough", preloadNextClip, { once: true });
   applyVideoAudioSettings();
   player.currentTime = 0;
   player.play().catch((error) => {
@@ -3246,9 +3474,17 @@ function loadAndPlaySequenceClip(sequenceName, onComplete) {
 }
 
 // ----------------- Real-time Subtitles Sync -----------------
-player.addEventListener("timeupdate", () => {
+let lastRenderedCue = null;
+let subtitleRafId = null;
+
+function hideSubtitle() {
+  if (subtitleBox) subtitleBox.classList.remove("show");
+  lastRenderedCue = null;
+}
+
+function updateSubtitles() {
   if (!gameSettings.subtitles || !activeSequence || !activeSequenceName || !subtitleBox) {
-    if (subtitleBox) subtitleBox.classList.remove("show");
+    hideSubtitle();
     return;
   }
 
@@ -3258,22 +3494,50 @@ player.addEventListener("timeupdate", () => {
   const cues = selectedDictionary[filename] || subtitlesData[filename];
 
   if (!cues || cues.length === 0) {
-    subtitleBox.classList.remove("show");
+    hideSubtitle();
     return;
   }
 
   const currentTime = player.currentTime;
   const currentCue = cues.find((c) => currentTime >= c.start && currentTime <= c.end);
 
-  if (currentCue) {
+  if (!currentCue) {
+    hideSubtitle();
+    return;
+  }
+
+  if (currentCue !== lastRenderedCue || !subtitleBox.classList.contains("show")) {
     subtitleBox.innerHTML = currentCue.text;
     subtitleBox.classList.add("show");
-  } else {
-    subtitleBox.classList.remove("show");
+    lastRenderedCue = currentCue;
   }
+}
+
+// requestAnimationFrame بدل timeupdate وحده (الأخير ~4 مرات في الثانية فقط)
+function subtitleLoop() {
+  updateSubtitles();
+  if (!player.paused && !player.ended) {
+    subtitleRafId = window.requestAnimationFrame(subtitleLoop);
+  } else {
+    subtitleRafId = null;
+  }
+}
+
+player.addEventListener("playing", () => {
+  if (subtitleRafId === null) subtitleRafId = window.requestAnimationFrame(subtitleLoop);
 });
+player.addEventListener("timeupdate", updateSubtitles);
+player.addEventListener("seeked", updateSubtitles);
 
 // ----------------- Decision HUD Nodes -----------------
+function continueAfterDecisionSequence(nextNode, sequenceName) {
+  if (nextNode === "journey_event") {
+    playSequence("act2_setup", () => displayDBHChoice(nextNode, "act2_setup"));
+    return;
+  }
+  displayDBHChoice(nextNode, sequenceName);
+}
+
 function displayDBHChoice(nodeKey, previousSequenceName = null) {
   const nodeData = dbhDecisions[nodeKey];
   if (!nodeData) return;
@@ -3390,8 +3654,8 @@ function displayDBHChoice(nodeKey, previousSequenceName = null) {
       playSequence(nextSeqKey, () => {
         if (choice.isFinal) {
           resolveDBHEnding();
-        } else {
-          displayDBHChoice(choice.nextNode, nextSeqKey);
+        } else if (choice.nextNode) {
+          continueAfterDecisionSequence(choice.nextNode, nextSeqKey);
         }
       });
     });
@@ -3503,7 +3767,7 @@ function autoSelectSilenceTimeout(nodeKey) {
     if (silenceChoice.isFinal) {
       resolveDBHEnding();
     } else {
-      displayDBHChoice(selectedNode, sequenceName);
+      continueAfterDecisionSequence(selectedNode, sequenceName);
     }
   });
 }
@@ -3556,7 +3820,7 @@ function autoSelectRandomTimeout(nodeKey) {
       selectedRandomPattern = null;
       resolveDBHEnding();
     } else {
-      displayDBHChoice(randomChoice.nextNode, nextSeqKey);
+      continueAfterDecisionSequence(randomChoice.nextNode, nextSeqKey);
     }
   });
 }
@@ -3710,29 +3974,34 @@ btnContinue.addEventListener("click", () => {
 
       player.onended = () => {
         player.onended = null;
-        displayDBHChoice(saved.decisionKey);
+        displayDBHChoice(saved.decisionKey, saved.sequenceName || null);
       };
     } else {
-      displayDBHChoice(saved.decisionKey);
+      displayDBHChoice(saved.decisionKey, saved.sequenceName || null);
     }
     return;
   }
 
   if (saved.sequenceName && videoSequences[saved.sequenceName]) {
+    const savedFrameIndex = saved.storyOrderVersion === STORY_ORDER_VERSION
+      ? saved.frameIndex
+      : 0;
     playSequence(
       saved.sequenceName,
       () => {
         if (saved.sequenceName === "intro") {
           displayDBHChoice("cake_event", "intro");
         } else if (saved.sequenceName.startsWith("scene1_")) {
-          displayDBHChoice("journey_event", saved.sequenceName);
+          continueAfterDecisionSequence("journey_event", saved.sequenceName);
+        } else if (saved.sequenceName === "act2_setup") {
+          displayDBHChoice("journey_event", "act2_setup");
         } else if (saved.sequenceName.startsWith("scene2_")) {
           displayDBHChoice("hall_event", saved.sequenceName);
         } else if (saved.sequenceName.startsWith("scene3_")) {
           resolveDBHEnding();
         }
       },
-      saved.frameIndex
+      savedFrameIndex
     );
   }
 });
@@ -3743,8 +4012,11 @@ loadExploredPaths();
 loadAchievements();
 loadSettings();
 checkVersionStatus();
-checkGitHubReleases();
-window.addEventListener("online", checkGitHubReleases);
+// في Electron يتولى electron-updater الفحص، فلا نكرره
+if (!isDesktopApp) {
+  checkGitHubReleases();
+  window.addEventListener("online", checkGitHubReleases);
+}
 displayButtons.forEach((button) => {
   button.addEventListener("click", () => applyDesktopDisplayMode(button.dataset.mode));
 });
@@ -3784,7 +4056,7 @@ function skipCurrentFrame() {
     player.currentTime = Math.max(0, player.duration - 0.05);
     window.setTimeout(() => {
       skipCooldownActive = false;
-    }, 5);
+    }, 300);
   }
 }
 
@@ -3815,6 +4087,7 @@ window.addEventListener("keydown", (event) => {
     (event.code === "Space" || event.key === " " || event.code === "ArrowRight")
   ) {
     event.preventDefault();
+    if (event.repeat) return;
     skipCurrentFrame();
   }
 });

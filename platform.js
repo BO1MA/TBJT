@@ -5,7 +5,11 @@
     },
 
     isCapacitor() {
-      return Boolean(global.Capacitor);
+      const cap = global.Capacitor;
+      if (!cap) return false;
+      if (typeof cap.isNativePlatform === "function") return cap.isNativePlatform();
+      if (typeof cap.getPlatform === "function") return cap.getPlatform() !== "web";
+      return Boolean(cap.isNative);
     },
 
     isWeb() {

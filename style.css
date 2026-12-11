@@ -1,3 +1,33 @@
+/* الخطوط محلية داخل مجلد fonts/ (لا اعتماد على الإنترنت) */
+@font-face {
+  font-family: "Orbitron";
+  font-style: normal;
+  font-weight: 500 900;
+  font-display: swap;
+  src: local("Orbitron"), url("fonts/Orbitron-Variable.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Rajdhani";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: local("Rajdhani Medium"), local("Rajdhani-Medium"), url("fonts/Rajdhani-Medium.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Rajdhani";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: local("Rajdhani SemiBold"), local("Rajdhani-SemiBold"), url("fonts/Rajdhani-SemiBold.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Rajdhani";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: local("Rajdhani Bold"), local("Rajdhani-Bold"), url("fonts/Rajdhani-Bold.woff2") format("woff2");
+}
+
 :root {
   --bg-main: #0b1a26;
   --text-main: #ffffff;
@@ -7,8 +37,8 @@
   --dbh-ice-blue: rgba(180, 225, 255, 0.85);
   --dbh-frost-glass: rgba(10, 30, 48, 0.6);
   --dbh-frost-border: rgba(0, 229, 255, 0.45);
-  --font-tech: "Orbitron", sans-serif;
-  --font-sub: "Rajdhani", sans-serif;
+  --font-tech: "Orbitron", "Segoe UI", Tahoma, sans-serif;
+  --font-sub: "Rajdhani", "Segoe UI", Tahoma, sans-serif;
 }
 
 body.light-theme {
@@ -1745,6 +1775,58 @@ html[dir="rtl"] .dialog-actions {
   padding-right: 8px;
 }
 
+#achievements-list-container[hidden],
+#achievement-guide-container[hidden] {
+  display: none !important;
+}
+
+.achievement-tabs {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+}
+
+.achievement-tabs .quality-btn {
+  flex: 1;
+  min-width: 0;
+}
+
+.achievement-guide-hint,
+.achievement-guide-progress {
+  color: var(--dbh-ice-white);
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+.achievement-guide-progress {
+  color: var(--dbh-cyan);
+  font-family: var(--font-tech);
+  font-weight: 700;
+}
+
+#achievement-guide-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.route-guide-path {
+  color: var(--dbh-cyan);
+  font-family: var(--font-tech);
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+}
+
+.route-guide-status {
+  color: rgba(224, 247, 252, 0.55);
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+}
+
+.achievement-card.unlocked .route-guide-status {
+  color: var(--dbh-cyan);
+}
+
 .achievements-scroll::-webkit-scrollbar {
   width: 4px;
 }
@@ -1852,6 +1934,21 @@ body.light-theme .achievement-card {
 body.light-theme .achievement-title,
 body.light-theme .achievement-desc {
   color: var(--dbh-ice-white);
+}
+
+body.light-theme .achievement-guide-hint {
+  color: var(--dbh-ice-white);
+}
+
+@media (max-width: 480px) {
+  .achievement-tabs {
+    gap: 6px;
+  }
+
+  .achievement-tabs .quality-btn {
+    padding-inline: 8px;
+    font-size: 0.68rem;
+  }
 }
 
 /* ================= STEAM-STYLE ACHIEVEMENT TOAST ================= */
